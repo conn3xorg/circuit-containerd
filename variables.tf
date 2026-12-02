@@ -60,12 +60,12 @@ variable "containerd_checksums" {
 
 variable "runc_version" {
   type        = string
-  default     = "1.5.3"
-  description = "runc release to install, such as \"1.5.3\". Change runc_checksums with it."
+  default     = "1.6.0"
+  description = "runc release to install, such as \"1.6.0\". Change runc_checksums with it."
 
   validation {
     condition     = can(regex("^[0-9]+\\.[0-9]+\\.[0-9]+$", var.runc_version))
-    error_message = "runc_version must look like \"1.5.3\", without a leading v."
+    error_message = "runc_version must look like \"1.6.0\", without a leading v."
   }
 }
 
@@ -73,8 +73,8 @@ variable "runc_checksums" {
   type        = map(string)
   description = "SHA-256 of the runc.amd64 and runc.arm64 binaries, from the release's runc.sha256sum. Change these with runc_version."
   default = {
-    amd64 = "50dcc0b257d724fe07f3852c2dda52340223f038227c7572644eec870741223e"
-    arm64 = "07b52aee923cc432c38fe4fb6809a08fc6471994efed650af3635350588a20be"
+    amd64 = "84da88622bbfa6dcccf52262ef52e81847ff5831190be71fdc7db1358bd199a4"
+    arm64 = "604f08e0fabd63a58853210cee48f1edd16aa79bbef15a1a7d8f07f9f4fe2f72"
   }
 
   validation {
