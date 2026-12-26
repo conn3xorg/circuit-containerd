@@ -35,12 +35,12 @@ variable "ssh_become" {
 
 variable "containerd_version" {
   type        = string
-  default     = "2.4.2"
-  description = "containerd release to install, such as \"2.4.2\". Change containerd_checksums with it."
+  default     = "2.4.4"
+  description = "containerd release to install, such as \"2.4.4\". Change containerd_checksums with it."
 
   validation {
     condition     = can(regex("^[0-9]+\\.[0-9]+\\.[0-9]+$", var.containerd_version))
-    error_message = "containerd_version must look like \"2.4.2\", without a leading v."
+    error_message = "containerd_version must look like \"2.4.4\", without a leading v."
   }
 }
 
@@ -48,8 +48,8 @@ variable "containerd_checksums" {
   type        = map(string)
   description = "SHA-256 of the amd64 and arm64 containerd tarballs, from the release's .sha256sum files. Change these with containerd_version."
   default = {
-    amd64 = "35880c1dd4627e8ce56526bfabb39c144e83458ffdb197ce6f05d17d94d7d91e"
-    arm64 = "fdfab81a86192ddb8165d72f116ec985485c9e12505e323c4f4579c48020f276"
+    amd64 = "303459653ef8ca12ed05e636a7c0e320e5b801d71db10f66cb65e01add55c39b"
+    arm64 = "e103a31bb430f621cab5491fae107446de4692ca4e4324e12f316a6169c63ed1"
   }
 
   validation {
